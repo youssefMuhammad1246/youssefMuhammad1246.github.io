@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Website</title>
+    <style>
+        body {
+            font-family: Comic Sans MS;
+            background-color: white;
+            margin: 10px;
+        }
+        nav {
+            background: green;
+            padding: 5px;
+        }
+        nav a {
+            color: black;
+            margin: 20px;
+            text-decoration: none;
+        }
+        .container {
+            padding: 50px;
+        }
+        section {
+            display: none;
+        }
+        section.active {
+            display: block;
+        }
+        table {
+            border: 5px dotted red; 
+        }
+    </style>
+</head>
+<body>
+    <h3>Welcome to my first website</h3>
+
+    <nav>
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('gpa')">GPA Table</a>
+        <a onclick="showPage('signin')">Sign In</a>
+        <a onclick="showPage('contact')">Contact Us</a>
+    </nav>
+
+    <div class="container">
+        <!-- Home Page -->
+        <section id="home" class="active">
+            <h1>Welcome!</h1>
+            <p>Hi. this is my page</p>
+            
+        </section>
+
+        <!-- GPA Table Page -->
+        <section id="gpa">
+            <h2>GPA Table</h2>
+            <table>
+                <tr>
+                    <th>Course</th>
+                    <th>Grade</th>
+                    <th>GPA</th>
+                </tr>
+                <tr>
+                    <td>Math</td>
+                    <td>A+</td>
+                    <td>5.0</td>
+                </tr>
+                <tr>
+                    <td>discrete math</td>
+                    <td>B+</td>
+                    <td>3.3</td>
+                </tr>
+                <tr>
+                    <td>IT</td>
+                    <td>C</td>
+                    <td>2.0</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Sign In Page -->
+        <section id="signin">
+            <h2>Sign In</h2>
+            <form>
+                Username: <input type="text" id="username"><br>
+                Password: <input type="password" id="password"><br>
+                <input type="submit" value="Login">
+                <input type="reset" value="Clear">
+            </form>
+        </section>
+
+        <!-- Contact Us Page -->
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <form>
+                Name: <input type="text"><br>
+                Email: <input type="text">
+                <br>
+                Message:<br>
+                <textarea></textarea><br>
+                <button>Send</button>
+            </form>
+        </section>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            var pages = document.querySelectorAll("section");
+            for (var i=0; i<pages.length; i++) {
+                pages[i].classList.remove("active");
+            }
+            document.getElementById(pageId).classList.add("active");
+        }
+    </script>
+</body>
+</html>
